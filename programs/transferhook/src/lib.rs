@@ -146,7 +146,12 @@ pub struct TransferHook<'info> {
         bump)
     ]
     pub extra_account: AccountInfo<'info>,
-    /// CHECK:
+    /// Counter account - validated via seeds to prevent spoofing
+    #[account(
+        mut,
+        seeds = [authority.key().as_ref()],
+        bump
+    )]
     pub counter: Account<'info, Counter>,
 }
 
